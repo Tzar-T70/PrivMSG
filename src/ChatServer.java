@@ -2,6 +2,7 @@ import java.io.*;
 import java.net.*;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import javax.net.ssl.SSLServerSocketFactory;
 
 public class ChatServer {
 
@@ -12,9 +13,19 @@ public class ChatServer {
             ConcurrentHashMap.newKeySet();
 
     public static void main(String[] args) {
-        System.out.println("Chat Server started on port " + PORT);
+        // --- LEVEL 2 SECURITY CONFIGURATION ---
+        // Point to the Generated Keystore file
+        System.setProperty("javax.net.ssl.keyStore", "chat.jks");
+        System.setProperty("javax.net.ssl.keyStorePassword", "password123");
 
-        try (ServerSocket serverSocket = new ServerSocket(PORT)) {
+        System.out.println("Secure Chat Server started on port " + PORT);
+
+        try {
+            // Create the SSL Server Socket Factory
+            SSLServerSocketFactory sslServerSocketFactory = (SSLServerSocketFactory) SSLServerSocketFactory.getDefault();
+
+            // Create the server socket using the factory
+            ServerSocket serverSocket = sslServerSocketFactory.createServerSocket(PORT);
 
             while (true) {
                 Socket socket = serverSocket.accept();
@@ -25,6 +36,7 @@ public class ChatServer {
 
         } catch (IOException e) {
             System.err.println("Server error: " + e.getMessage());
+            e.printStackTrace(); // Helpful for debugging SSL errors
         }
     }
 
