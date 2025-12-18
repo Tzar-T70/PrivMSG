@@ -15,8 +15,8 @@ public class ChatServer {
     public static void main(String[] args) {
         // --- LEVEL 2 SECURITY CONFIGURATION ---
         // Point to the Generated Keystore file
-        System.setProperty("javax.net.ssl.keyStore", "chat.jks");
-        System.setProperty("javax.net.ssl.keyStorePassword", "password123");
+        System.setProperty("javax.net.ssl.keyStore", "ChatKeyStore.jks");
+        System.setProperty("javax.net.ssl.keyStorePassword", "yacht_petal_chair");
 
         System.out.println("Secure Chat Server started on port " + PORT);
 
