@@ -60,6 +60,7 @@ public class ChatServer {
         private PrintWriter out;
         private BufferedReader in;
         private String username;
+        private long lastMessageTime = 0;
 
         public ClientHandler(Socket socket) {
             this.socket = socket;
@@ -77,6 +78,12 @@ public class ChatServer {
 
                 String message;
                 while ((message = in.readLine()) != null) {
+                    long currentTime = System.currentTimeMillis();
+                    if (currentTime - lastMessageTime < 1000){
+                        out.println("YOU ARE SENDING MESSAGES TOO FAST SLOW DOWN - RATE LIMITED");
+                        continue;
+                    }
+                    lastMessageTime = currentTime;
                     broadcast("[" + username + "]: " + message);
                 }
 
