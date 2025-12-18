@@ -1,4 +1,3 @@
-import java.net.*;
 import java.io.*;
 import java.util.Scanner;
 import javax.net.ssl.*;
@@ -7,7 +6,7 @@ public class Client{
     private static final String saddress = "localhost";
     private static final int serverport = 42069;
     public static void main(String[] args){
-        System.setProperty("javax.net.ssCDSASDl.trustStore", "ChatKeyStore.jks");
+        System.setProperty("javax.net.ssl.trustStore", "ChatKeyStore.jks");
         System.setProperty("javax.net.ssl.trustStorePassword", "yacht_petal_chair");
         try {
             SSLSocketFactory factory = (SSLSocketFactory) SSLSocketFactory.getDefault();
