@@ -5,7 +5,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class ChatServer {
 
-    private static final int PORT = 12346;
+    private static final int PORT = 42069;
 
     // Thread-safe set of connected clients
     private static final Set<ClientHandler> clients =
