@@ -79,7 +79,7 @@ public class ChatServer {
                 String message;
                 while ((message = in.readLine()) != null) {
                     long currentTime = System.currentTimeMillis();
-                    if (currentTime - lastMessageTime < 1000){
+                    if (currentTime - lastMessageTime < 800){
                         out.println("YOU ARE SENDING MESSAGES TOO FAST SLOW DOWN - RATE LIMITED");
                         continue;
                     }
