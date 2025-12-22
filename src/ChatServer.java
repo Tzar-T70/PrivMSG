@@ -48,7 +48,7 @@ public class ChatServer {
     // CLIENT HANDLER CLASS
     private static class ClientHandler implements Runnable {
 
-        private Socket socket;
+        private final Socket socket;
         private PrintWriter out;
         private BufferedReader in;
         private String username;
