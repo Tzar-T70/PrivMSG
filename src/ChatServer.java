@@ -74,7 +74,7 @@ public class ChatServer {
 
                 requestUsername();
 
-                broadcast("📢 " + username + " has joined the chat.");
+                broadcast(username + " has joined the chat.");
 
                 String message;
                 while ((message = in.readLine()) != null) {
@@ -124,7 +124,7 @@ public class ChatServer {
         private void cleanup() {
             try {
                 ChatServer.removeClient(this);
-                broadcast("📢 " + username + " has left the chat.");
+                broadcast(username + " has left the chat.");
 
                 if (in != null) in.close();
                 if (out != null) out.close();
