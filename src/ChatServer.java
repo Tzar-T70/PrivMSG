@@ -8,23 +8,18 @@ public class ChatServer {
 
     private static final int PORT = 42069;
 
-    // Thread-safe set of connected clients
     private static final Set<ClientHandler> clients =
             ConcurrentHashMap.newKeySet();
 
     public static void main(String[] args) {
-        // --- LEVEL 2 SECURITY CONFIGURATION ---
-        // Point to the Generated Keystore file
         System.setProperty("javax.net.ssl.keyStore", "ChatKeyStore.jks");
         System.setProperty("javax.net.ssl.keyStorePassword", "yacht_petal_chair");
 
         System.out.println("chat server started on port " + PORT);
 
         try {
-            // Create the SSL Server Socket Factory
             SSLServerSocketFactory sslServerSocketFactory = (SSLServerSocketFactory) SSLServerSocketFactory.getDefault();
 
-            // Create the server socket using the factory
             ServerSocket serverSocket = sslServerSocketFactory.createServerSocket(PORT);
 
             while (true) {
@@ -36,24 +31,21 @@ public class ChatServer {
 
         } catch (IOException e) {
             System.err.println("Server error: " + e.getMessage());
-            e.printStackTrace(); // Helpful for debugging SSL errors
+            e.printStackTrace();
         }
     }
 
-    // Broadcast message to all clients
     public static void broadcast(String message) {
         for (ClientHandler client : clients) {
             client.sendMessage(message);
         }
     }
 
-    // Remove client from chat
     public static void removeClient(ClientHandler client) {
         clients.remove(client);
     }
 
-    // ================= CLIENT HANDLER =================
-
+    // CLIENT HANDLER CLASS
     private static class ClientHandler implements Runnable {
 
         private Socket socket;
