@@ -18,7 +18,7 @@ public class ChatServer {
         System.setProperty("javax.net.ssl.keyStore", "ChatKeyStore.jks");
         System.setProperty("javax.net.ssl.keyStorePassword", "yacht_petal_chair");
 
-        System.out.println("Secure Chat Server started on port " + PORT);
+        System.out.println("chat server started on port " + PORT);
 
         try {
             // Create the SSL Server Socket Factory
